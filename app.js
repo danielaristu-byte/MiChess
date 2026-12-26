@@ -57,7 +57,7 @@ function generarPiezaSVG(pieza) {
   return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 }
 
--- SINTETIZADOR DE SONIDOS (WEB AUDIO API) ---
+//-- SINTETIZADOR DE SONIDOS (WEB AUDIO API) ---
 const contextoAudio = new (window.AudioContext || window.webkitAudioContext)();
 
 function reproducirSonido(tipo) {
