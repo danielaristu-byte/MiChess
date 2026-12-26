@@ -319,6 +319,9 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js></script>
 
   <script src="aperturas.js"></script>
+  <script>
+   window.onerror = function(msg, url, line) { alert("Error: " + msg + " en línea " + line + " de " + url); };
+  </script>
   <script src="motor-ia.js"></script>
   <script src="puzzles.js"></script>
   <script src="revision.js"></script>
