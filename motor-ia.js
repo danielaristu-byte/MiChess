@@ -12,7 +12,7 @@ let callbackAnalisisPosicion = null;
 // Inicializa Stockfish cargándolo desde CDN mediante un Blob Worker para evitar bloqueos CORS
 async function iniciarMotorStockfish() {
   try {
-    const stockfishURL = "https://cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js";
+    const stockfishURL = "https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js";
     const response = await fetch(stockfishURL);
     const scriptText = await response.text();
     const blob = new Blob([scriptText], { type: "application/javascript" });
