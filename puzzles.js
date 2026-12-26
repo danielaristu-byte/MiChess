@@ -54,7 +54,7 @@ const PUZZLES_RESPALDO = [
 ];
 
 // Descarga un puzzle real desde la API abierta de Lichess o usa reserva según filtro
-async function cargarNuevoPuzzle() {
+function cargarNuevoPuzzle() {
   modoPuzzleActivo = true;
   puzzleFallado = false;
   indiceMovimientoPuzzle = 0;
