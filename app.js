@@ -32,7 +32,7 @@ function inicializarTablero() {
   board = Chessboard("tablero", {
     draggable: true,
     position: "start",
-    pieceTheme: "https://chessboardjs.com{piece}.png",
+    pieceTheme: generarPiezaSVG,
     onDragStart: alEmpezarArrastre,
     onDrop: alSoltarPieza,
     onSnapEnd: () => {
@@ -43,7 +43,21 @@ function inicializarTablero() {
   });
 }
 
-// --- SINTETIZADOR DE SONIDOS (WEB AUDIO API) ---
+function generarPiezaSVG(pieza) {
+  const simbolos = {
+    wK: "♔", wQ: "♕", wR: "♖", wB: "♗", wN: "♘", wP: "♙",
+    bK: "♚", bQ: "♛", bR: "♜", bB: "♝", bN: "♞", bP: "♟"
+  };
+  const esBlanca = pieza[0] === "w";
+  const fill = esBlanca ? "#ffffff" : "#111111";
+  const stroke = esBlanca ? "#000000" : "#ffffff";
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45">
+    <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-size="36" fill="${fill}" stroke="${stroke}" stroke-width="1.2">${simbolos[pieza]}</text>
+  </svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+
+-- SINTETIZADOR DE SONIDOS (WEB AUDIO API) ---
 const contextoAudio = new (window.AudioContext || window.webkitAudioContext)();
 
 function reproducirSonido(tipo) {
