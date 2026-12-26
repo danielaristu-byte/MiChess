@@ -68,33 +68,6 @@ function cargarNuevoPuzzle() {
     feedbackEl.innerText = "⏳ Buscando problema táctico...";
   }
 
-  try {
-    // Si el usuario eligió filtro específico o falla la red, combinamos API + banco local
-    if (dificultad === "all") {
-      const resp = await fetch("https://lichess.org");
-      if (resp.ok) {
-        const data = await resp.json();
-        // Convertir historial PGN de Lichess a posición FEN exacta del puzzle
-        const tempChess = new Chess();
-        const jugadasPrevias = data.game.pgn.split(" ");
-        for (const j of jugadasPrevias) {
-          tempChess.move(j);
-        }
-        puzzleActual = {
-          id: data.puzzle.id,
-          rating: data.puzzle.rating,
-          themes: data.puzzle.themes || ["Táctica Real"],
-          fen: tempChess.fen(),
-          moves: data.puzzle.solution
-        };
-        prepararTableroPuzzle();
-        return;
-      }
-    }
-  } catch (err) {
-    console.warn("Usando banco táctico local:", err);
-  }
-
   // Selección inteligente desde el banco local (o rotación infinita)
   let candidatos = PUZZLES_RESPALDO;
   if (dificultad === "easy") candidatos = PUZZLES_RESPALDO.filter(p => p.rating <= 1200);
